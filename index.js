@@ -9,8 +9,8 @@ export default async function handler(req, res) {
     if (!id) return res.status(400).json({ error: "ID kosong, BANGSAT!" });
 
     try {
-        // PAKE API GRATIS DARI SIAMBHAU (Player Info FREE)
-        const response = await fetch(`http://siambhau69.eu.cc/freefireinfo/bhau?uid=${id}&region=ID&key=YOUR_KEY`);
+        // PAKE API INI (GA BUTUH API KEY)
+        const response = await fetch(`https://freefireinfo-zy9l.onrender.com/api/v1/player-profile?uid=${id}&server=ID`);
         
         if (!response.ok) throw new Error(`API Error: ${response.status}`);
         
