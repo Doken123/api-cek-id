@@ -9,8 +9,8 @@ export default async function handler(req, res) {
     if (!id) return res.status(400).json({ error: "ID kosong, BANGSAT!" });
 
     try {
-        // PAKE API ALTERNATIF (OPSI 1)
-        const response = await fetch(`https://ff-api-five.vercel.app/api/check?id=${id}`);
+        // PAKE API GRATIS DARI SIAMBHAU (Player Info FREE)
+        const response = await fetch(`http://siambhau69.eu.cc/freefireinfo/bhau?uid=${id}&region=ID&key=YOUR_KEY`);
         
         if (!response.ok) throw new Error(`API Error: ${response.status}`);
         
