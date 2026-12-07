@@ -1,23 +1,19 @@
 export default async function handler(req, res) {
-    // Set header CORS biar bisa diakses dari frontend
+    // Set CORS biar bisa diakses dari frontend lo
     res.setHeader("Access-Control-Allow-Origin", "*");
     res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
-    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
     
-    // Handle preflight request
-    if (req.method === "OPTIONS") {
-        return res.status(200).end();
-    }
+    if (req.method === "OPTIONS") return res.status(200).end();
 
-    // Ambil parameter ID dari URL
     const { id } = req.query;
-    if (!id) {
-        return res.status(400).json({ error: "Parameter ID kosong, BANGSAT!" });
-    }
+    if (!id) return res.status(400).json({ error: "ID kosong, BANGSAT!" });
 
     try {
-        // Nembak API Prince (bisa diganti nanti kalo mau pake API lain)
-        const response = await fetch(`https://princeffinfoapi.vercel.app/get_player_data/${id}?key=PRINCE-1-M-FREE`);
+        // 1. Tembak /health dulu buat bangunin server Render (anti lemot)
+        await fetch("https://auraffxserverinfocheckerapi.onrender.com/health").catch(() => {});
+        
+        // 2. Baru tembak endpoint player
+        const response = await fetch(`https://auraffxserverinfocheckerapi.onrender.com/api/player?uid=${id}`);
         
         if (!response.ok) {
             throw new Error(`API Error: ${response.status}`);
