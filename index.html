@@ -6,60 +6,63 @@
 <title>Free Fire UID Checker</title>
 <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body { background-color: #000000; color: #ffffff; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 20px; overflow-x: hidden; }
+    body { background-color: #0a0a0a; color: #ffffff; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 20px; overflow-x: hidden; background-image: radial-gradient(circle at top right, #1a1a2e 0%, transparent 40%), radial-gradient(circle at bottom left, #16213e 0%, transparent 40%); }
     
-    .container { width: 100%; max-width: 450px; }
+    .container { width: 100%; max-width: 450px; z-index: 1; }
     
     /* HEADER */
-    .header { text-align: center; margin-bottom: 20px; margin-top: 10px; }
-    .badge { display: inline-block; background: rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; letter-spacing: 1px; color: #a0a0a0; margin-bottom: 15px; }
-    .badge span { color: #fff; }
-    h1 { font-size: 36px; font-weight: 800; line-height: 1.1; margin-bottom: 10px; }
-    h1 span { background: linear-gradient(90deg, #fff, #888); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    p.subtitle { font-size: 14px; color: #888; line-height: 1.5; padding: 0 20px; }
+    .header { text-align: center; margin-bottom: 25px; margin-top: 10px; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 6px 14px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #ccc; margin-bottom: 15px; }
+    .badge span.dot { width: 6px; height: 6px; background: #fff; border-radius: 50%; }
+    h1 { font-size: 38px; font-weight: 800; line-height: 1.1; margin-bottom: 10px; }
+    h1 span { background: linear-gradient(180deg, #fff, #888); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    p.subtitle { font-size: 13px; color: #888; line-height: 1.5; padding: 0 20px; }
 
     /* STATS BAR */
-    .stats-bar { display: flex; justify-content: space-between; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 15px 20px; margin: 25px 0; text-align: center; }
+    .stats-bar { display: flex; justify-content: space-between; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 15px 10px; margin: 25px 0; text-align: center; }
     .stat-item { flex: 1; }
-    .stat-item h3 { font-size: 18px; font-weight: 800; color: #fff; }
-    .stat-item p { font-size: 11px; color: #888; margin-top: 4px; }
+    .stat-item h3 { font-size: 16px; font-weight: 800; color: #fff; }
+    .stat-item p { font-size: 10px; color: #888; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
 
     /* INPUT AREA */
-    .input-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; padding: 20px; margin-bottom: 20px; }
-    .input-group { position: relative; margin-bottom: 15px; }
-    .input-group input { width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 16px 16px 16px 45px; border-radius: 12px; color: #fff; font-size: 16px; outline: none; }
-    .input-group input:focus { border-color: #555; }
-    .input-group svg { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; stroke: #888; }
-    .btn-check { width: 100%; background: #000; border: 1.5px solid rgba(255,255,255,0.3); color: #fff; padding: 16px; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; transition: 0.2s; }
-    .btn-check:active { background: #111; transform: scale(0.98); }
+    .input-card { background: rgba(20,20,20,0.8); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 18px; margin-bottom: 20px; backdrop-filter: blur(10px); }
+    .input-group { position: relative; margin-bottom: 12px; }
+    .input-group input { width: 100%; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1); padding: 16px 16px 16px 45px; border-radius: 12px; color: #fff; font-size: 16px; outline: none; transition: 0.2s; }
+    .input-group input:focus { border-color: #555; background: rgba(0,0,0,0.8); }
+    .input-group svg { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; stroke: #666; }
+    .btn-check { width: 100%; background: #1a1a1a; border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 16px; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; transition: 0.2s; }
+    .btn-check:active { background: #000; transform: scale(0.98); }
     .btn-check:disabled { opacity: 0.5; cursor: not-allowed; }
 
     /* LOADING */
     .loading { display: none; text-align: center; margin-top: 20px; }
-    .spinner { width: 40px; height: 40px; border: 3px solid rgba(255,255,255,0.1); border-top-color: #fff; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 15px; }
+    .spinner { width: 30px; height: 30px; border: 3px solid rgba(255,255,255,0.1); border-top-color: #fff; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 15px; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     /* HASIL */
-    .result-area { display: none; }
-    .result-header { display: flex; align-items: center; gap: 15px; background: rgba(255,255,255,0.05); padding: 15px; border-radius: 16px; margin-bottom: 15px; border: 1px solid rgba(255,255,255,0.1); }
-    .avatar { width: 60px; height: 60px; border-radius: 50%; background: #333; display: flex; justify-content: center; align-items: center; font-size: 24px; font-weight: bold; flex-shrink: 0; overflow: hidden; }
-    .avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .info h2 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
-    .info p { font-size: 13px; color: #888; }
-
-    .card-list { display: flex; flex-direction: column; gap: 10px; }
-    .card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 15px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; }
-    .card .label { font-size: 13px; color: #888; font-weight: 500; text-transform: capitalize; }
-    .card .value { font-size: 14px; font-weight: 700; color: #fff; text-align: right; word-break: break-all; max-width: 50%; }
+    .result-area { display: none; animation: fadeIn 0.4s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     
-    .error-msg { display: none; background: rgba(255,0,0,0.1); border: 1px solid rgba(255,0,0,0.3); color: #ff4d4d; padding: 15px; border-radius: 12px; text-align: center; font-size: 14px; margin-top: 20px; }
+    .result-header { display: flex; align-items: center; gap: 15px; background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02)); padding: 18px; border-radius: 16px; margin-bottom: 15px; border: 1px solid rgba(255,255,255,0.1); }
+    .avatar { width: 60px; height: 60px; border-radius: 50%; background: #333; display: flex; justify-content: center; align-items: center; font-size: 24px; font-weight: bold; flex-shrink: 0; border: 2px solid rgba(255,255,255,0.2); }
+    .info h2 { font-size: 20px; font-weight: 800; margin-bottom: 4px; letter-spacing: -0.5px; }
+    .info p { font-size: 13px; color: #aaa; }
+
+    .section-title { font-size: 12px; color: #888; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin: 20px 0 10px 5px; }
+    
+    .card-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 12px; border-radius: 12px; display: flex; flex-direction: column; gap: 4px; }
+    .card .label { font-size: 11px; color: #888; font-weight: 600; text-transform: uppercase; }
+    .card .value { font-size: 14px; font-weight: 700; color: #fff; word-break: break-all; }
+    
+    .error-msg { display: none; background: rgba(255,50,50,0.1); border: 1px solid rgba(255,50,50,0.3); color: #ff6b6b; padding: 15px; border-radius: 12px; text-align: center; font-size: 13px; margin-top: 20px; line-height: 1.5; }
 </style>
 </head>
 <body>
 
 <div class="container">
     <div class="header">
-        <div class="badge">⚪ INSTANT UID LOOKUP</div>
+        <div class="badge"><span class="dot"></span> INSTANT UID LOOKUP</div>
         <h1>Free Fire<br><span>UID Checker</span></h1>
         <p class="subtitle">Enter any UID and get the complete player report in seconds.</p>
     </div>
@@ -80,10 +83,10 @@
 
     <div class="loading" id="loadingBox">
         <div class="spinner"></div>
-        <p style="font-size: 14px; color: #888;">Checking UID, please wait...</p>
+        <p style="font-size: 13px; color: #888;">Checking UID, please wait...</p>
     </div>
 
-    <div class="error-msg" id="errorBox">UID tidak ditemukan atau server sedang sibuk. Coba lagi.</div>
+    <div class="error-msg" id="errorBox">UID tidak ditemukan atau server sedang sibuk. Pastikan ID benar dan coba lagi.</div>
 
     <div class="result-area" id="resultArea">
         <div class="result-header">
@@ -94,6 +97,7 @@
             </div>
         </div>
         
+        <div class="section-title">Account & Rank Info</div>
         <div class="card-list" id="dataList">
             <!-- Data dari API bakal masuk sini -->
         </div>
@@ -113,71 +117,56 @@
             return;
         }
 
-        // Reset Tampilan
         btn.disabled = true;
         loading.style.display = 'block';
         resultArea.style.display = 'none';
         errorBox.style.display = 'none';
 
         try {
-            // Nembak ke Proxy Vercel lo
             const response = await fetch(`/api/cekff?id=${uid}`);
             
             if(!response.ok) throw new Error("API Error");
 
             const data = await response.json();
             
-            // Kalo API ngembaliin error (misal ID ga valid)
             if(data.error || !data.nickname) {
                 throw new Error("ID Tidak Ditemukan");
             }
 
-            // ISI DATA
+            // Set Header
             document.getElementById('playerName').innerText = data.nickname;
             document.getElementById('playerUID').innerText = "UID: " + uid;
-            
-            // Coba ambil avatar kalo ada
-            var avatarDiv = document.getElementById('playerAvatar');
-            if(data.avatar) {
-                avatarDiv.innerHTML = `<img src="${data.avatar}" alt="Avatar">`;
-            } else {
-                avatarDiv.innerText = data.nickname.charAt(0).toUpperCase();
-            }
+            document.getElementById('playerAvatar').innerText = data.nickname.charAt(0).toUpperCase();
 
-            // LOOPING DATA DARI API
             var dataList = document.getElementById('dataList');
-            dataList.innerHTML = ""; // Kosongin dulu
+            dataList.innerHTML = ""; 
 
-            // Kalo API ngasih array all_fields
+            // FILTER DATA PENTING AJA
+            var importantKeys = [
+                "br_max_rank", "br_rank_point", "cs_max_rank", "cs_rank_point", 
+                "credit_score", "level", "exp", "created_at", "region", 
+                "guild_name", "guild_id", "account_type", "days_old"
+            ];
+
             if(data.all_fields && Array.isArray(data.all_fields)) {
                 data.all_fields.forEach(function(item) {
-                    // Sembunyiin data yang ga penting atau valuenya "None"
-                    if(item.value && item.value !== "None" && item.value !== "[]" && item.value !== "null") {
+                    // Cuma tampilin kalo key-nya ada di daftar penting & value-nya bukan "None"
+                    if(importantKeys.includes(item.key) && item.value && item.value !== "None" && item.value !== "[]") {
                         var card = document.createElement('div');
                         card.className = 'card';
+                        
+                        // Rapihin label (ganti underscore jadi spasi, Title Case)
+                        var cleanLabel = item.label || item.key.replace(/_/g, ' ');
+                        
                         card.innerHTML = `
-                            <div class="label">${item.label || item.key}</div>
+                            <div class="label">${cleanLabel}</div>
                             <div class="value">${item.value}</div>
                         `;
                         dataList.appendChild(card);
                     }
                 });
-            } else {
-                // Fallback kalo API ngasih object langsung
-                for (var key in data) {
-                    if (data[key] !== null && data[key] !== "" && typeof data[key] !== 'object') {
-                        var card = document.createElement('div');
-                        card.className = 'card';
-                        card.innerHTML = `
-                            <div class="label">${key.replace(/_/g, ' ')}</div>
-                            <div class="value">${data[key]}</div>
-                        `;
-                        dataList.appendChild(card);
-                    }
-                }
             }
 
-            // Munculin Hasil
             loading.style.display = 'none';
             resultArea.style.display = 'block';
             btn.disabled = false;
