@@ -121,19 +121,28 @@
         loading.style.display = 'block';
         resultArea.style.display = 'none';
         errorBox.style.display = 'none';
+        errorBox.innerHTML = "UID tidak ditemukan atau server sedang sibuk. Pastikan ID benar dan coba lagi.";
 
         try {
+            console.log("Nembak API...");
             const response = await fetch(`/api/cekff?id=${uid}`);
             
-            if(!response.ok) throw new Error("API Error");
-
-            const data = await response.json();
+            console.log("Status HTTP:", response.status);
             
-            if(data.error || !data.nickname) {
-                throw new Error("ID Tidak Ditemukan");
+            if(!response.ok) {
+                throw new Error(`Server Error: ${response.status}`);
             }
 
-            // Set Header
+            const data = await response.json();
+            console.log("Data API:", data);
+            
+            if(data.error) {
+                throw new Error(data.error);
+            }
+            if(!data.nickname) {
+                throw new Error("Nickname tidak ditemukan di response API.");
+            }
+
             document.getElementById('playerName').innerText = data.nickname;
             document.getElementById('playerUID').innerText = "UID: " + uid;
             document.getElementById('playerAvatar').innerText = data.nickname.charAt(0).toUpperCase();
@@ -141,7 +150,6 @@
             var dataList = document.getElementById('dataList');
             dataList.innerHTML = ""; 
 
-            // FILTER DATA PENTING AJA
             var importantKeys = [
                 "br_max_rank", "br_rank_point", "cs_max_rank", "cs_rank_point", 
                 "credit_score", "level", "exp", "created_at", "region", 
@@ -150,14 +158,10 @@
 
             if(data.all_fields && Array.isArray(data.all_fields)) {
                 data.all_fields.forEach(function(item) {
-                    // Cuma tampilin kalo key-nya ada di daftar penting & value-nya bukan "None"
                     if(importantKeys.includes(item.key) && item.value && item.value !== "None" && item.value !== "[]") {
                         var card = document.createElement('div');
                         card.className = 'card';
-                        
-                        // Rapihin label (ganti underscore jadi spasi, Title Case)
                         var cleanLabel = item.label || item.key.replace(/_/g, ' ');
-                        
                         card.innerHTML = `
                             <div class="label">${cleanLabel}</div>
                             <div class="value">${item.value}</div>
@@ -174,8 +178,9 @@
         } catch(err) {
             loading.style.display = 'none';
             errorBox.style.display = 'block';
+            errorBox.innerHTML = `<b>Error:</b> ${err.message}. Coba lagi nanti.`;
             btn.disabled = false;
-            console.error(err);
+            console.error("Error Detail:", err);
         }
     }
 </script>
