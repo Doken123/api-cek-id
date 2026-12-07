@@ -3,146 +3,202 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b0d12">
-<title>Free Fire Checker</title>
+<meta name="theme-color" content="#090b11">
+<title>FF Account Checker</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
+:root{
+  --bg:#090b11;
+  --glass:rgba(255,255,255,.055);
+  --glass-light:rgba(255,255,255,.085);
+  --border:rgba(255,255,255,.11);
+  --text:#f4f5f8;
+  --muted:#9299a8;
+  --accent:#e9b66b;
+  --green:#7bd8a8;
+}
+
 *{box-sizing:border-box;margin:0;padding:0}
 
 body{
-  background:#0b0d12;
-  color:#e9ebf0;
-  font-family:Inter,Arial,sans-serif;
   min-height:100vh;
-  padding:25px 15px;
+  padding:25px 15px 45px;
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  background:
+    radial-gradient(ellipse at 10% 0%,rgba(93,119,160,.17),transparent 35%),
+    radial-gradient(ellipse at 95% 30%,rgba(192,146,86,.10),transparent 32%),
+    #090b11;
 }
 
-.container{max-width:760px;margin:auto}
+.container{
+  width:100%;
+  max-width:760px;
+  margin:auto;
+}
 
 header{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  padding:5px 0 35px;
+  padding:5px 0 38px;
 }
 
-.logo{font-size:15px;font-weight:800;letter-spacing:.3px}
-.logo span{color:#f2a94b}
+.logo{
+  font-size:15px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+
+.logo span{color:var(--accent)}
 
 .online{
-  font-size:10px;
-  color:#69d6a0;
   display:flex;
   align-items:center;
   gap:7px;
+  color:var(--green);
+  font-size:10px;
+  font-weight:600;
 }
 
 .online:before{
   content:"";
-  width:6px;height:6px;
+  width:6px;
+  height:6px;
   border-radius:50%;
-  background:#69d6a0;
+  background:var(--green);
+  box-shadow:0 0 9px rgba(123,216,168,.7);
 }
 
-.hero{margin-bottom:25px}
+.hero{margin-bottom:27px}
+
 .hero small{
-  color:#f2a94b;
+  color:var(--accent);
   font-size:10px;
   font-weight:700;
-  letter-spacing:1.8px;
+  letter-spacing:2px;
 }
 
 .hero h1{
-  font-size:30px;
-  letter-spacing:-1.3px;
-  margin-top:9px;
+  font-size:32px;
+  letter-spacing:-1.5px;
+  font-weight:800;
+  margin-top:10px;
 }
 
 .hero p{
+  color:var(--muted);
   font-size:12px;
-  color:#777e8d;
-  margin-top:9px;
   line-height:1.7;
+  margin-top:9px;
+}
+
+.glass{
+  background:var(--glass);
+  border:1px solid var(--border);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.08),
+    0 12px 35px rgba(0,0,0,.16);
+  backdrop-filter:blur(22px) saturate(150%);
+  -webkit-backdrop-filter:blur(22px) saturate(150%);
 }
 
 .search{
   display:flex;
-  gap:9px;
+  align-items:center;
+  gap:10px;
   padding:9px;
-  background:#13161e;
-  border:1px solid #252a35;
-  border-radius:9px;
+  border-radius:14px;
   margin-bottom:22px;
 }
 
 .search input{
   flex:1;
   min-width:0;
+  padding:12px;
   background:transparent;
   border:0;
   outline:0;
   color:white;
-  padding:10px;
+  font-family:inherit;
   font-size:13px;
 }
 
-.search input::placeholder{color:#626978}
+.search input::placeholder{color:#777f8e}
 
 .search button{
-  background:#e9a747;
-  color:#17120b;
-  border:0;
-  border-radius:6px;
-  padding:0 17px;
-  font-size:11px;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:10px;
+  padding:12px 18px;
+  color:#17130d;
+  background:linear-gradient(145deg,#f5d19a,#dca45b);
+  font-family:inherit;
+  font-size:10px;
   font-weight:800;
   cursor:pointer;
+  transition:.2s;
 }
 
-.search button:disabled{opacity:.5}
+.search button:hover{filter:brightness(1.08)}
+.search button:disabled{opacity:.5;cursor:not-allowed}
 
 .loading,.error{
   display:none;
   padding:17px;
-  border:1px solid #252a35;
-  background:#13161e;
-  border-radius:8px;
+  border-radius:12px;
+  margin-bottom:17px;
   font-size:12px;
-  color:#9ca3b1;
-  margin-bottom:18px;
 }
 
-.error{color:#ff7777}
-
-.results{display:none}
+.loading{color:#c2c8d3}
+.error{color:#ff8585}
 
 .profile{
   display:flex;
   align-items:center;
   gap:15px;
-  background:#13161e;
-  border:1px solid #252a35;
-  padding:18px;
-  border-radius:9px;
+  padding:19px;
+  border-radius:16px;
   margin-bottom:15px;
+  position:relative;
+  overflow:hidden;
+}
+
+.profile:after{
+  content:"";
+  position:absolute;
+  width:150px;
+  height:150px;
+  right:-75px;
+  top:-100px;
+  border-radius:50%;
+  background:rgba(235,185,112,.13);
+  filter:blur(35px);
+  pointer-events:none;
 }
 
 .avatar{
-  width:53px;
-  height:53px;
-  border-radius:8px;
-  background:#242936;
+  width:55px;
+  height:55px;
+  flex-shrink:0;
   display:grid;
   place-items:center;
-  color:#f2b45c;
+  border-radius:15px;
+  color:#f4c98e;
   font-size:21px;
   font-weight:800;
-  flex-shrink:0;
+  background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035));
+  border:1px solid rgba(255,255,255,.13);
 }
 
-.profile-info{flex:1;min-width:0}
+.profile-info{
+  flex:1;
+  min-width:0;
+  position:relative;
+  z-index:1;
+}
 
 .nickname{
   font-size:16px;
@@ -152,81 +208,115 @@ header{
 
 .uid{
   font-size:11px;
-  color:#858c9b;
-  margin-top:6px;
+  color:var(--muted);
+  margin-top:7px;
 }
 
 .copy{
-  border:1px solid #303644;
-  background:transparent;
-  color:#b9bfcb;
-  padding:8px 10px;
-  border-radius:6px;
-  font-size:10px;
+  position:relative;
+  z-index:1;
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.055);
+  color:#d8dce5;
+  border-radius:9px;
+  padding:9px 11px;
+  font-size:9px;
+  font-weight:700;
   cursor:pointer;
 }
 
+.copy:hover{background:rgba(255,255,255,.12)}
+
 .section{
-  background:#13161e;
-  border:1px solid #252a35;
-  border-radius:9px;
-  padding:17px;
+  padding:18px;
+  border-radius:15px;
+  margin-bottom:13px;
+}
+
+.section-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
   margin-bottom:12px;
 }
 
 .section-title{
-  font-size:12px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-size:11px;
   font-weight:800;
-  margin-bottom:15px;
-  color:#f0b45d;
+  letter-spacing:.5px;
+}
+
+.section-mark{
+  width:4px;
+  height:15px;
+  border-radius:5px;
+  background:var(--accent);
+}
+
+.section-count{
+  color:#777f8e;
+  font-size:9px;
 }
 
 .grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:0 18px;
+  column-gap:20px;
 }
 
 .item{
-  padding:11px 0;
-  border-bottom:1px solid #242833;
   min-width:0;
+  padding:12px 0;
+  border-bottom:1px solid rgba(255,255,255,.075);
 }
 
-.item:last-child{border-bottom:0}
+.item:nth-last-child(-n+2){border-bottom:0}
 
 .label{
+  color:var(--muted);
   font-size:10px;
-  color:#818999;
-  margin-bottom:6px;
+  margin-bottom:7px;
 }
 
 .value{
+  color:#f0f1f5;
   font-size:12px;
   font-weight:700;
-  overflow-wrap:anywhere;
   line-height:1.5;
-}
-
-.diamond-note{
-  font-size:10px;
-  color:#777f8e;
-  line-height:1.6;
-  margin-top:12px;
+  overflow-wrap:anywhere;
 }
 
 .footer{
+  color:#626a79;
   text-align:center;
   font-size:10px;
-  color:#515866;
   margin-top:30px;
 }
 
+.results{display:none}
+
 @media(max-width:480px){
-  body{padding:20px 13px}
-  .hero h1{font-size:27px}
-  .grid{gap:0 12px}
-  .section{padding:14px}
+  body{padding:20px 13px 35px}
+  header{padding-bottom:33px}
+  .hero h1{font-size:29px}
+  .search{gap:5px}
+  .search input{padding:11px 8px}
+  .search button{padding:12px 14px}
+  .profile{padding:15px;gap:12px}
+  .avatar{width:49px;height:49px}
+  .section{padding:15px}
+  .grid{column-gap:13px}
+}
+
+@media(prefers-reduced-transparency:reduce){
+  .glass{
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+    background:#151923;
+  }
 }
 </style>
 </head>
@@ -239,26 +329,30 @@ header{
   <div class="online">API ONLINE</div>
 </header>
 
-<div class="hero">
-  <small>FREE FIRE ACCOUNT DATABASE</small>
+<section class="hero">
+  <small>FREE FIRE DATABASE</small>
   <h1>Account Checker</h1>
   <p>Masukkan UID untuk melihat informasi akun Free Fire.</p>
-</div>
+</section>
 
-<div class="search">
-  <input id="uid" placeholder="Masukkan UID Free Fire..." inputmode="numeric">
+<div class="search glass">
+  <input id="uid" type="text" inputmode="numeric"
+    placeholder="Masukkan UID Free Fire..." autocomplete="off">
   <button id="searchBtn" onclick="checkAccount()">CHECK</button>
 </div>
 
-<div class="loading" id="loading">Mengambil informasi akun...</div>
-<div class="error" id="error"></div>
+<div class="loading glass" id="loading">
+  Mengambil informasi akun...
+</div>
 
-<div class="results" id="results">
+<div class="error glass" id="error"></div>
 
-  <div class="profile">
+<main class="results" id="results">
+
+  <div class="profile glass">
     <div class="avatar" id="avatar">F</div>
     <div class="profile-info">
-      <div class="nickname" id="nickname">Unknown</div>
+      <div class="nickname" id="nickname">Unknown Player</div>
       <div class="uid" id="profileUid">UID: -</div>
     </div>
     <button class="copy" onclick="copyName()">SALIN</button>
@@ -266,68 +360,58 @@ header{
 
   <div id="sections"></div>
 
-</div>
+</main>
 
-<div class="footer">FREE FIRE ACCOUNT INFORMATION</div>
+<footer class="footer">
+  FREE FIRE ACCOUNT INFORMATION
+</footer>
+
 </div>
 
 <script>
 const API_URL="/api/cekff?id=";
 
 const groups=[
-{
- title:"ACCOUNT INFORMATION",
- fields:[
-  ["Region",["region"]],
-  ["Level",["level"]],
-  ["EXP",["exp","experience"]],
-  ["Prime Level",["prime_level","primeLevel"]],
-  ["Likes",["likes"]],
-  ["Account Created",["created_at","create_time"]],
-  ["Last Login",["last_login","lastLogin"]],
-  ["Credit Score",["credit_score"]],
-  ["Honor Score",["honor_score"]]
- ]
-},
-{
- title:"RANK INFORMATION",
- fields:[
-  ["BR Rank",["battle_royale.tier","br_rank"]],
-  ["BR Points",["battle_royale.points","br_points"]],
-  ["CS Rank",["clash_squad.tier","cs_rank"]],
-  ["CS Points",["clash_squad.points","cs_points"]]
- ]
-},
-{
- title:"GUILD INFORMATION",
- fields:[
-  ["Guild Name",["guild.name","guild_name"]],
-  ["Guild Level",["guild.level","guild_level"]],
-  ["Guild Members",["guild.members","guild.member_count"]],
-  ["Guild Leader",["guild.leader_name","guild_leader_name"]]
- ]
-},
-{
- title:"PET INFORMATION",
- fields:[
-  ["Pet Name",["pet.name","pet_name"]],
-  ["Pet Level",["pet.level","pet_level"]],
-  ["Pet EXP",["pet.exp","pet_exp"]]
- ]
-},
-{
- title:"DIAMOND TOP UP",
- fields:[
-  ["Total Diamond Top Up",[
-   "total_diamond_topup",
-   "total_diamond_top_up",
-   "total_topup_diamond",
-   "diamond_topup",
-   "total_spent_diamonds",
-   "AccountInfo.TotalDiamondTopup"
-  ]]
- ]
-}
+ {
+  title:"ACCOUNT INFORMATION",
+  fields:[
+   ["Region",["region"]],
+   ["Level",["level"]],
+   ["EXP",["exp","experience"]],
+   ["Prime Level",["prime_level","primeLevel"]],
+   ["Likes",["likes"]],
+   ["Account Created",["created_at","create_time"]],
+   ["Last Login",["last_login","lastLogin"]],
+   ["Credit Score",["credit_score"]],
+   ["Honor Score",["honor_score"]]
+  ]
+ },
+ {
+  title:"RANK INFORMATION",
+  fields:[
+   ["BR Rank",["battle_royale.tier","br_rank"]],
+   ["BR Points",["battle_royale.points","br_points"]],
+   ["CS Rank",["clash_squad.tier","cs_rank"]],
+   ["CS Points",["clash_squad.points","cs_points"]]
+  ]
+ },
+ {
+  title:"GUILD INFORMATION",
+  fields:[
+   ["Guild Name",["guild.name","guild_name"]],
+   ["Guild Level",["guild.level","guild_level"]],
+   ["Guild Members",["guild.members","guild.member_count"]],
+   ["Guild Leader",["guild.leader_name","guild_leader_name"]]
+  ]
+ },
+ {
+  title:"PET INFORMATION",
+  fields:[
+   ["Pet Name",["pet.name","pet_name"]],
+   ["Pet Level",["pet.level","pet_level"]],
+   ["Pet EXP",["pet.exp","pet_exp"]]
+  ]
+ }
 ];
 
 let currentName="";
@@ -410,16 +494,22 @@ async function checkAccount(){
 
  try{
   const response=await fetch(API_URL+encodeURIComponent(uid));
+
   if(!response.ok)throw new Error("Gagal menghubungi API.");
 
   let data=await response.json();
-  if(!data||typeof data!=="object")throw new Error("Data API tidak valid.");
+
+  if(!data||typeof data!=="object"){
+   throw new Error("Data API tidak valid.");
+  }
+
   if(data.success===false||data.error){
    throw new Error(data.message||data.error||"Akun tidak ditemukan.");
   }
 
   data=parseRaw(data);
   renderAccount(data,uid);
+
   document.getElementById("results").style.display="block";
 
  }catch(e){
@@ -442,7 +532,9 @@ function renderAccount(data,uid){
  document.getElementById("nickname").textContent=name;
  document.getElementById("profileUid").textContent=
   "UID: "+(formatValue(findValue(data,["uid","account_id"]))||uid);
- document.getElementById("avatar").textContent=name.charAt(0).toUpperCase();
+
+ document.getElementById("avatar").textContent=
+  name.charAt(0).toUpperCase();
 
  const container=document.getElementById("sections");
  container.innerHTML="";
@@ -452,26 +544,23 @@ function renderAccount(data,uid){
 
   group.fields.forEach(([label,keys])=>{
    const value=formatValue(findValue(data,keys));
-
-   if(value!==null){
-    items.push({label,value});
-   }
+   if(value!==null)items.push({label,value});
   });
-
-  if(group.title==="DIAMOND TOP UP"&&items.length===0){
-   items.push({
-    label:"Total Diamond Top Up",
-    value:"Data tidak tersedia dari API"
-   });
-  }
 
   if(!items.length)return;
 
   const section=document.createElement("section");
-  section.className="section";
+  section.className="section glass";
 
   section.innerHTML=`
-   <div class="section-title">${safe(group.title)}</div>
+   <div class="section-head">
+    <div class="section-title">
+     <span class="section-mark"></span>
+     ${safe(group.title)}
+    </div>
+    <div class="section-count">${items.length} DATA</div>
+   </div>
+
    <div class="grid">
     ${items.map(item=>`
      <div class="item">
@@ -480,16 +569,20 @@ function renderAccount(data,uid){
      </div>
     `).join("")}
    </div>
-   ${group.title==="DIAMOND TOP UP"?
-    '<div class="diamond-note">Jumlah top up hanya dapat ditampilkan jika tersedia pada sumber data API. Informasi ini tidak bisa dipastikan hanya dari UID.</div>':""}
   `;
 
   container.appendChild(section);
  });
+
+ if(!container.children.length){
+  container.innerHTML=
+   '<div class="section glass">Informasi akun tidak tersedia.</div>';
+ }
 }
 
 function copyName(){
  if(!currentName)return;
+
  navigator.clipboard.writeText(currentName)
   .then(()=>alert("Nickname berhasil disalin."))
   .catch(()=>alert("Gagal menyalin nickname."));
